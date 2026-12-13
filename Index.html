@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#040711" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>FASTEST FINGER FIRST – QUALIFICATION ROUND</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #040711;
+      --bg-navy: #091128;
+      --bg-panel: #0e1938;
+      --bg-panel-elevated: #14224a;
+      --gold-primary: #f5b935;
+      --gold-light: #ffe082;
+      --gold-dark: #b87e14;
+      --gold-glow: rgba(245, 185, 53, 0.35);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --success: #10b981;
+      --danger: #ef4444;
+      --border-gold: rgba(245, 185, 53, 0.35);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      background-color: #040711;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background-color: #040711;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(245, 185, 53, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(29, 78, 216, 0.22) 0%, transparent 45%),
+        linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-void) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .stage-beams {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 1px,
+          transparent 80px
+        );
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      background: rgba(14, 25, 56, 0.94);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold-light), var(--gold-primary) 60%, var(--gold-dark));
+      color: #050814;
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 900;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px var(--gold-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      font-size: 0.95rem;
+      color: var(--gold-light);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 0.48rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.2s ease;
+    }
+
+    .nav-pill:hover, .nav-pill.active {
+      border-color: var(--gold-primary);
+      color: var(--gold-light);
+      background: rgba(245, 185, 53, 0.14);
+    }
+
+    .sound-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.3s ease forwards;
+    }
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-section {
+      text-align: center;
+      padding: 1rem 0 2rem;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(245, 185, 53, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-primary);
+      box-shadow: 0 0 10px var(--gold-primary);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.5; }
+    }
+
+    h1.main-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.55rem, 5vw, 2.9rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      line-height: 1.18;
+      color: var(--gold-light);
+      background: linear-gradient(180deg, #ffffff 15%, var(--gold-light) 55%, var(--gold-primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.75rem;
+    }
+
+    .subtitle {
+      font-size: clamp(0.96rem, 2.2vw, 1.18rem);
+      color: #cbd5e1;
+      max-width: 680px;
+      margin: 0 auto 1.5rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .seat-tracker {
+      max-width: 540px;
+      margin: 0 auto 1.75rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 0.95rem 1.15rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .seat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.55rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .seat-count {
+      color: var(--gold-light);
+      font-size: 1.05rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-primary), var(--gold-light));
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .studio-card {
+      max-width: 560px;
+      margin: 0 auto;
+      background: linear-gradient(165deg, rgba(20, 34, 74, 0.96), rgba(9, 17, 40, 0.99));
+      border: 1.5px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 1.5rem 1.25rem;
+      box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 224, 130, 0.25);
+    }
+
+    @media (min-width: 600px) {
+      .studio-card {
+        padding: 2rem;
+      }
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 0.35rem;
+      text-align: center;
+    }
+
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 1.35rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.1rem;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-light);
+      margin-bottom: 0.4rem;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="password"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid rgba(245, 185, 53, 0.35);
+      background-color: #050917;
+      color: #ffffff;
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(245, 185, 53, 0.22);
+    }
+
+    input[readonly] {
+      background-color: #0b1530;
+      color: var(--gold-light);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: default;
+      opacity: 1;
+      -webkit-text-fill-color: var(--gold-light);
+    }
+
+    .btn-gold {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      padding: 0.95rem 1.4rem;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 50%, var(--gold-dark) 100%);
+      color: #050814;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 10px 25px rgba(245, 185, 53, 0.32);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-gold:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-gold:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      -webkit-appearance: none;
+      appearance: none;
+      padding: 0.65rem 1.05rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: rgba(245, 185, 53, 0.12);
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:active {
+      background: rgba(245, 185, 53, 0.25);
+    }
+
+    .alert-box {
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: none;
+      text-align: left;
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #fecaca;
+    }
+
+    .closed-banner {
+      text-align: center;
+      padding: 1.5rem;
+      border-radius: 14px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.75rem;
+      text-align: left;
+    }
+
+    .rule-item {
+      background: rgba(14, 25, 56, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.05rem;
+    }
+
+    .rule-item h4 {
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .rule-item p {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .confirm-details {
+      background: rgba(4, 7, 17, 0.7);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 1.05rem;
+      margin: 1.15rem 0;
+    }
+
+    .confirm-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.88rem;
+    }
+    .confirm-row:last-child { border-bottom: none; }
+    .confirm-row span:first-child { color: var(--text-muted); }
+    .confirm-row span:last-child { font-weight: 700; color: var(--gold-light); text-align: right; }
+
+    .quiz-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1.25rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .player-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .player-name-tag {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--gold-light);
+    }
+
+    .question-counter {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: rgba(4, 7, 17, 0.9);
+      border: 2px solid var(--gold-primary);
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+      box-shadow: 0 0 20px var(--gold-glow);
+    }
+
+    .timer-box.warning {
+      border-color: var(--danger);
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.5);
+      animation: shake 0.4s infinite;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-2px); }
+      75% { transform: translateX(2px); }
+    }
+
+    .timer-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .timer-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold-light);
+    }
+
+    .timer-box.warning .timer-value {
+      color: #fca5a5;
+    }
+
+    .question-stage {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .question-box {
+      position: relative;
+      background: linear-gradient(180deg, #132352 0%, #0a1433 100%);
+      border: 2px solid var(--gold-primary);
+      border-radius: 18px;
+      padding: 1.65rem 1.25rem;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 25px rgba(245, 185, 53, 0.15);
+      margin-bottom: 1.25rem;
+    }
+
+    .question-text {
+      font-size: clamp(1.1rem, 2.8vw, 1.5rem);
+      font-weight: 700;
+      line-height: 1.45;
+      color: #ffffff;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      -webkit-appearance: none;
+      appearance: none;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      width: 100%;
+      text-align: left;
+      padding: 1rem 1.15rem;
+      background: linear-gradient(90deg, rgba(14, 25, 56, 0.96), rgba(20, 34, 74, 0.96));
+      border: 1.5px solid rgba(245, 185, 53, 0.42);
+      border-radius: 14px;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.16s ease;
+      position: relative;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.99);
+      border-color: var(--gold-light);
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(245, 185, 53, 0.15);
+      border: 1px solid var(--gold-primary);
+      color: var(--gold-light);
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.locked {
+      background: linear-gradient(90deg, #d97706, #f59e0b);
+      border-color: #ffffff;
+      color: #050814;
+      box-shadow: 0 0 25px rgba(245, 185, 53, 0.65);
+    }
+
+    .option-btn.locked .option-letter {
+      background: #050814;
+      color: var(--gold-light);
+      border-color: #050814;
+    }
+
+    .option-btn:disabled {
+      cursor: not-allowed;
+      opacity: 1;
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.25rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .lock-status {
+      font-size: 0.84rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .submission-card {
+      max-width: 600px;
+      margin: 1.25rem auto;
+      text-align: center;
+    }
+
+    .check-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.16);
+      border: 2px solid var(--success);
+      color: var(--success);
+      font-size: 1.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.15rem;
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.3);
+    }
+
+    .stat-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin: 1.35rem 0;
+    }
+
+    .stat-box {
+      background: rgba(4, 7, 17, 0.75);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .stat-box .val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-box .lbl {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .announcement-note {
+      background: rgba(245, 185, 53, 0.1);
+      border: 1px dashed var(--gold-primary);
+      border-radius: 12px;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #fde68a;
+      line-height: 1.5;
+    }
+
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .admin-stat-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .admin-stat-card .num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .admin-stat-card .title {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 0.2rem;
+    }
+
+    .admin-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      background: var(--bg-panel);
+      padding: 0.95rem;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .toolbar-btns {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: rgba(4, 7, 17, 0.88);
+      color: var(--gold-light);
+      text-align: left;
+      padding: 0.9rem 0.95rem;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    td {
+      padding: 0.8rem 0.95rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    tr.qualified-row {
+      background: linear-gradient(90deg, rgba(245, 185, 53, 0.18), rgba(16, 185, 129, 0.12));
+    }
+
+    tr.qualified-row td:first-child {
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-qualified {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid #10b981;
+      color: #6ee7b7;
+    }
+
+    .badge-not-qualified {
+      background: rgba(148, 163, 184, 0.15);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #cbd5e1;
+    }
+
+    .badge-pending {
+      background: rgba(245, 185, 53, 0.15);
+      border: 1px solid rgba(245, 185, 53, 0.4);
+      color: #fde68a;
+    }
+
+    .loader-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(4, 7, 17, 0.9);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .loader-overlay.active { display: flex; }
+
+    .spinner {
+      width: 46px;
+      height: 46px;
+      border: 4px solid rgba(245, 185, 53, 0.2);
+      border-top-color: var(--gold-primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 900;
+      padding: 1rem;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--gold-primary);
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      padding: 1.35rem;
+      max-height: 82vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.15rem;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-beams"></div>
+
+  <div id="loader" class="loader-overlay">
+    <div class="spinner"></div>
+    <div id="loader-text" style="color: var(--gold-light); font-weight: 700; letter-spacing: 0.05em;">SYNCHRONIZING WITH GOOGLE SHEETS...</div>
+  </div>
+
+  <div id="detail-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; gap:0.5rem;">
+        <h3 id="modal-player-title" style="color:var(--gold-light); font-size:1rem;">Participant Response Log</h3>
+        <button type="button" class="btn-secondary" onclick="closeModal()">Close</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-emblem">FFF</div>
+        <div>
+          <div class="brand-text">FASTEST FINGER FIRST</div>
+          <div style="font-size: 0.7rem; color: var(--text-muted);">LIVE QUALIFICATION ARENA</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="nav-pill sound-toggle" id="sound-btn" onclick="toggleSound()">🔊 Sound: ON</button>
+        <button type="button" class="nav-pill active" id="nav-participant" onclick="switchRoute('participant')">Participant Arena</button>
+        <button type="button" class="nav-pill" id="nav-admin" onclick="switchRoute('admin')">Admin Portal</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: PARTICIPANT REGISTRATION & CONFIRMATION -->
+    <section id="view-register" class="view active">
+      <div class="hero-section">
+        <div class="live-badge"><span class="pulse-dot"></span> LIVE QUALIFIER • TOP 10 ADVANCE</div>
+        <h1 class="main-title">FASTEST FINGER FIRST – QUALIFICATION ROUND</h1>
+        <p class="subtitle">"Answer correctly. Answer quickly. Secure your place in the Top 10!"</p>
+
+        <div class="seat-tracker">
+          <div class="seat-header">
+            <span>REGISTERED CONTESTANTS</span>
+            <span class="seat-count" id="seat-count-text">0 / 40</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="seat-progress-bar"></div>
+          </div>
+          <div id="seat-status-note" style="font-size: 0.76rem; color: var(--text-muted); margin-top: 0.45rem; text-align: right;">
+            Spots filling fast • Maximum 40 entries allowed
+          </div>
+        </div>
+
+        <div id="registration-card" class="studio-card">
+          <div id="reg-alert" class="alert-box alert-error"></div>
+
+          <div id="reg-form-wrapper">
+            <h2 class="card-title">Contestant Hotseat Registration</h2>
+            <p class="card-desc">Enter your verified details. One entry per mobile number.</p>
+
+            <form id="registration-form" onsubmit="handleRegistration(event)">
+              <div class="form-group">
+                <label for="full-name">Full Name</label>
+                <input type="text" id="full-name" placeholder="e.g. Rahul Sharma" autocomplete="name" required minlength="2" maxlength="60" />
+              </div>
+
+              <div class="form-group">
+                <label for="mobile-number">Mobile Number (10-Digit Indian Number)</label>
+                <input type="tel" id="mobile-number" inputmode="numeric" placeholder="e.g. 9876543210" pattern="[6-9][0-9]{9}" maxlength="10" required />
+              </div>
+
+              <div class="form-group">
+                <label for="participant-id">Unique Participant ID (Auto-Generated)</label>
+                <input type="text" id="participant-id" readonly />
+              </div>
+
+              <button type="submit" class="btn-gold" id="register-submit-btn">Register &amp; Proceed</button>
+            </form>
+          </div>
+
+          <div id="reg-confirm-wrapper" style="display: none;">
+            <div class="live-badge" style="margin-bottom: 0.65rem;">✓ REGISTRATION CONFIRMED</div>
+            <h2 class="card-title">Ready for the Hotseat?</h2>
+            <p class="card-desc">Your official 120-second countdown starts the exact moment you click <strong>Start Quiz</strong>.</p>
+
+            <div class="confirm-details">
+              <div class="confirm-row"><span>Participant Name</span><span id="conf-name">-</span></div>
+              <div class="confirm-row"><span>Mobile Number</span><span id="conf-mobile">-</span></div>
+              <div class="confirm-row"><span>Unique Participant ID</span><span id="conf-id">-</span></div>
+              <div class="confirm-row"><span>Total Questions</span><span>10 Identical Questions</span></div>
+              <div class="confirm-row"><span>Selection Criteria</span><span>1. Accuracy • 2. Fastest Time</span></div>
+            </div>
+
+            <button type="button" class="btn-gold" id="start-quiz-btn" onclick="beginQuiz()">Start Quiz Now ⚡</button>
+          </div>
+
+          <div id="reg-closed-wrapper" class="closed-banner" style="display: none;">
+            <h3 style="margin-bottom: 0.4rem;">🚫 REGISTRATION CLOSED (40 / 40 FULL)</h3>
+            <p style="font-size: 0.88rem;">All 40 participant slots for this Fastest Finger First qualification round have been filled.</p>
+          </div>
+        </div>
+
+        <div class="rules-grid">
+          <div class="rule-item">
+            <h4>🎯 10 Identical Questions</h4>
+            <p>All 40 participants face the exact same 10 questions in identical sequence for complete fairness.</p>
+          </div>
+          <div class="rule-item">
+            <h4>🔒 Single Lock-In</h4>
+            <p>Once an option (A, B, C, or D) is selected, it locks immediately and cannot be altered.</p>
+          </div>
+          <div class="rule-item">
+            <h4>⏱️ Millisecond Precision</h4>
+            <p>Exact selection timestamps and total elapsed seconds are recorded for tie-breaking.</p>
+          </div>
+          <div class="rule-item">
+            <h4>🏆 Top 10 Qualification</h4>
+            <p>Ranked first by highest correct answers, then by fastest total completion time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LIVE QUIZ INTERFACE -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-topbar">
+        <div class="player-meta">
+          <div class="player-name-tag" id="quiz-player-name">Contestant</div>
+          <div class="question-counter" id="quiz-q-counter">Question 1 of 10</div>
+        </div>
+
+        <div class="timer-box" id="timer-box">
+          <div>
+            <div class="timer-label">Time Remaining</div>
+            <div class="timer-value" id="timer-display">02:00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-stage">
+        <div class="question-box">
+          <div class="question-text" id="question-text">Loading question...</div>
+        </div>
+
+        <div class="options-grid" id="options-grid"></div>
+
+        <div class="quiz-footer">
+          <div class="lock-status" id="lock-status">Select one option to lock your answer</div>
+          <button type="button" class="btn-secondary" id="next-q-btn" onclick="manualNextQuestion()" style="display: none;">Next Question →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: FINAL SUBMISSION CONFIRMATION -->
+    <section id="view-result" class="view">
+      <div class="studio-card submission-card">
+        <div class="check-circle">✓</div>
+        <h2 style="font-family: 'Cinzel', Georgia, serif; color: var(--gold-light); font-size: 1.4rem; margin-bottom: 0.5rem;">
+          YOUR QUIZ HAS BEEN SUCCESSFULLY SUBMITTED!
+        </h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          Official performance recorded for <strong id="res-name" style="color: #fff;">-</strong> (<span id="res-id">-</span>)
+        </p>
+
+        <div class="stat-pair">
+          <div class="stat-box">
+            <div class="val" id="res-correct">0 / 10</div>
+            <div class="lbl">Correct Answers</div>
+          </div>
+          <div class="stat-box">
+            <div class="val" id="res-time">0.00 sec</div>
+            <div class="lbl">Total Time Taken</div>
+          </div>
+        </div>
+
+        <div class="announcement-note">
+          <strong>Qualification Notice:</strong> Final Top 10 qualification results will be announced by the administrator once all rounds conclude. Correct answers and live standings remain sealed until official publication.
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ADMIN LOGIN & DASHBOARD -->
+    <section id="view-admin" class="view">
+      <div id="admin-login-box" class="studio-card" style="margin-top: 1.25rem;">
+        <h2 class="card-title">Administrator Control Room</h2>
+        <p class="card-desc">Authorized quiz masters only. Enter passkey to access live leaderboard &amp; exports.</p>
+        <div id="admin-login-error" class="alert-box alert-error"></div>
+        <form onsubmit="handleAdminLogin(event)">
+          <div class="form-group">
+            <label for="admin-pass">Admin Passkey</label>
+            <input type="password" id="admin-pass" placeholder="Enter Admin Password" required />
+          </div>
+          <button type="submit" class="btn-gold">Unlock Admin Dashboard</button>
+        </form>
+      </div>
+
+      <div id="admin-panel" style="display: none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.15rem;">
+          <div>
+            <h2 style="font-family:'Cinzel', Georgia, serif; color:var(--gold-light); font-size:1.25rem;">LIVE QUALIFICATION LEADERBOARD</h2>
+            <p style="font-size:0.82rem; color:var(--text-muted);">Sorted by: 1) Correct Answers (DESC) → 2) Total Time (ASC) → 3) Completion Timestamp (ASC)</p>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <a href="https://docs.google.com/spreadsheets/d/1SK37SNtxZgId9Z2euLSaSlrckOYsjceftcwueorxWCY/edit" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="text-decoration:none;">📊 Open Google Sheet</a>
+            <button type="button" class="btn-secondary" onclick="logoutAdmin()">Lock Portal</button>
+          </div>
+        </div>
+
+        <div class="admin-stats">
+          <div class="admin-stat-card">
+            <div class="num" id="stat-total-reg">0 / 40</div>
+            <div class="title">Registered</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="num" id="stat-completed" style="color: var(--success);">0</div>
+            <div class="title">Completed Quiz</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="num" id="stat-pending" style="color: var(--gold-primary);">0</div>
+            <div class="title">Pending / In Progress</div>
+          </div>
+          <div class="admin-stat-card">
+            <div class="num" id="stat-qualified">0 / 10</div>
+            <div class="title">Top 10 Qualified</div>
+          </div>
+        </div>
+
+        <div class="admin-toolbar">
+          <input type="text" id="admin-search" class="search-input" placeholder="Search by participant name or mobile number..." oninput="renderAdminTable()" />
+          <div class="toolbar-btns">
+            <button type="button" class="btn-secondary" onclick="refreshBackendData()">↻ Refresh</button>
+            <button type="button" class="btn-secondary" onclick="exportCSV('all')">⬇ Export All Data (CSV)</button>
+            <button type="button" class="btn-secondary" onclick="exportCSV('ranking')">🏆 Download Ranking Sheet</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Name</th>
+                <th>Mobile Number</th>
+                <th>Correct</th>
+                <th>Incorrect</th>
+                <th>Total Time</th>
+                <th>Status</th>
+                <th>Timing Log</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    FASTEST FINGER FIRST – ONLINE PARTICIPANT SELECTION SYSTEM • GOOGLE SHEETS SYNC ENABLED
+  </footer>
+
+  <script>
+    /**
+     * GOOGLE SHEETS APPS SCRIPT CONFIGURATION
+     * Linked Sheet: FFF Round 1 (Tab: Participants)
+     */
+    const CONFIG = {
+      GOOGLE_SHEET_WEBAPP_URL: "https://script.google.com/macros/s/AKfycbx4toIJv-rPpaBA8Oo4fDduH-qfFIjPAGqDb00n07tv_44wOxexOcbTJElSLtgqWVieDw/exec",
+      MAX_PARTICIPANTS: 40,
+      QUIZ_DURATION_SEC: 120,
+      ADMIN_PASSKEY: "FFF2026"
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        text: "Which Indian space mission successfully soft-landed near the lunar south pole in August 2023?",
+        options: ["Chandrayaan-1", "Chandrayaan-2", "Chandrayaan-3", "Aditya-L1"],
+        correctIndex: 2
+      },
+      {
+        id: 2,
+        text: "Arrange these Indian cities from North to South: 1. Bengaluru, 2. New Delhi, 3. Bhopal, 4. Hyderabad",
+        options: ["2 - 3 - 4 - 1", "2 - 4 - 3 - 1", "3 - 2 - 4 - 1", "2 - 3 - 1 - 4"],
+        correctIndex: 0
+      },
+      {
+        id: 3,
+        text: "Who was the first Indian woman to win an individual Olympic medal?",
+        options: ["Mary Kom", "P. V. Sindhu", "Karnam Malleswari", "Saina Nehwal"],
+        correctIndex: 2
+      },
+      {
+        id: 4,
+        text: "Which element has the chemical symbol 'Au' on the periodic table?",
+        options: ["Silver", "Aluminum", "Gold", "Argon"],
+        correctIndex: 2
+      },
+      {
+        id: 5,
+        text: "In computing, what does 'HTTP' stand for?",
+        options: [
+          "HyperText Transfer Protocol",
+          "High Transmission Text Process",
+          "Hyperlink Terminal Transfer Program",
+          "Host Transport Type Protocol"
+        ],
+        correctIndex: 0
+      },
+      {
+        id: 6,
+        text: "Which river is known as the 'Dakshin Ganga' (Ganga of the South)?",
+        options: ["Krishna", "Kaveri", "Godavari", "Narmada"],
+        correctIndex: 2
+      },
+      {
+        id: 7,
+        text: "If 5 machines take 5 minutes to make 5 widgets, how long would 100 machines take to make 100 widgets?",
+        options: ["100 minutes", "20 minutes", "5 minutes", "1 minute"],
+        correctIndex: 2
+      },
+      {
+        id: 8,
+        text: "Who composed the Indian National Song 'Vande Mataram'?",
+        options: ["Rabindranath Tagore", "Bankim Chandra Chatterjee", "Sarojini Naidu", "Subramania Bharati"],
+        correctIndex: 1
+      },
+      {
+        id: 9,
+        text: "Which planet in our Solar System has the shortest day (fastest rotation on its axis)?",
+        options: ["Mercury", "Mars", "Jupiter", "Saturn"],
+        correctIndex: 2
+      },
+      {
+        id: 10,
+        text: "What is the currency of Japan?",
+        options: ["Yuan", "Won", "Yen", "Ringgit"],
+        correctIndex: 2
+      }
+    ];
+
+    let state = {
+      soundEnabled: true,
+      participants: [],
+      activeParticipant: null,
+      currentQuestionIdx: 0,
+      questionStartTime: null,
+      quizStartTime: null,
+      timerInterval: null,
+      remainingSeconds: CONFIG.QUIZ_DURATION_SEC,
+      isAdvancing: false,
+      adminAuthenticated: false
+    };
+
+    // Universal Safe Storage Helper (handles iOS Private Browsing & Android WebView restrictions)
+    const SafeStorage = {
+      _mem: {},
+      getItem(key) {
+        try {
+          return window.sessionStorage.getItem(key);
+        } catch (e) {
+          return this._mem[key] || null;
+        }
+      },
+      setItem(key, val) {
+        this._mem[key] = val;
+        try {
+          window.sessionStorage.setItem(key, val);
+        } catch (e) {}
+      },
+      removeItem(key) {
+        delete this._mem[key];
+        try {
+          window.sessionStorage.removeItem(key);
+        } catch (e) {}
+      }
+    };
+
+    // Lazy Cross-Platform AudioContext (safe on both iOS Safari and Android Chrome)
+    let audioCtx = null;
+    function getAudioCtx() {
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      } catch (e) {}
+      return audioCtx;
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.15, vol = 0.12) {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(vol, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playLockSound() {
+      playTone(523.25, 'triangle', 0.12, 0.15);
+      setTimeout(() => playTone(659.25, 'triangle', 0.2, 0.15), 90);
+    }
+
+    function playStartSound() {
+      playTone(392.00, 'sine', 0.15, 0.15);
+      setTimeout(() => playTone(523.25, 'sine', 0.15, 0.15), 110);
+      setTimeout(() => playTone(783.99, 'sine', 0.35, 0.18), 220);
+    }
+
+    function playFinishSound() {
+      playTone(523.25, 'triangle', 0.15, 0.15);
+      setTimeout(() => playTone(659.25, 'triangle', 0.15, 0.15), 120);
+      setTimeout(() => playTone(783.99, 'triangle', 0.15, 0.15), 240);
+      setTimeout(() => playTone(1046.50, 'triangle', 0.45, 0.18), 360);
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      if (state.soundEnabled) getAudioCtx();
+      document.getElementById('sound-btn').textContent = state.soundEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+    }
+
+    function parseTimestampMs(val) {
+      if (!val) return Date.now();
+      if (typeof val === 'number') return val;
+      const parsed = Date.parse(String(val));
+      if (!isNaN(parsed)) return parsed;
+      const normalized = String(val).replace(' ', 'T');
+      const parsedNorm = Date.parse(normalized);
+      return isNaN(parsedNorm) ? Date.now() : parsedNorm;
+    }
+
+    function generateParticipantID() {
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const stamp = Date.now().toString(36).toUpperCase().slice(-3);
+      return `FFF-${stamp}${rand}`;
+    }
+
+    // Google Sheets Apps Script Storage Adapter (compatible with iOS Safari & Android Chrome)
+    const DB = {
+      isCloud() {
+        return Boolean(CONFIG.GOOGLE_SHEET_WEBAPP_URL && CONFIG.GOOGLE_SHEET_WEBAPP_URL.startsWith('http'));
+      },
+      async getAllParticipants() {
+        if (this.isCloud()) {
+          const cacheBust = `&_t=${Date.now()}`;
+          const res = await fetch(`${CONFIG.GOOGLE_SHEET_WEBAPP_URL}?action=list${cacheBust}`, {
+            method: 'GET',
+            redirect: 'follow',
+            cache: 'no-store'
+          });
+          const text = await res.text();
+          let data;
+          try {
+            data = JSON.parse(text);
+          } catch (err) {
+            throw new Error('Unable to connect to Google Sheet server. Please check your internet connection.');
+          }
+          if (!data.ok) throw new Error(data.error || 'Failed to read Google Sheet');
+          return (data.participants || []).map(p => ({
+            ...p,
+            mobile: String(p.mobile || ''),
+            answers: typeof p.answers === 'string' ? JSON.parse(p.answers || '[]') : (p.answers || []),
+            correct_count: Number(p.correct_count || 0),
+            incorrect_count: Number(p.incorrect_count || 0),
+            total_time_sec: Number(p.total_time_sec || 0)
+          }));
+        }
+        return JSON.parse(SafeStorage.getItem('fff_participants_store') || '[]');
+      },
+      async createParticipant(record) {
+        if (this.isCloud()) {
+          const res = await fetch(CONFIG.GOOGLE_SHEET_WEBAPP_URL, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'create', record })
+          });
+          const text = await res.text();
+          let data;
+          try {
+            data = JSON.parse(text);
+          } catch (err) {
+            throw new Error('Server response error during registration. Please try again.');
+          }
+          if (!data.ok) throw new Error(data.error || 'Registration failed');
+          return data.participant;
+        }
+        const all = await this.getAllParticipants();
+        if (all.length >= CONFIG.MAX_PARTICIPANTS) {
+          throw new Error('Registration closed: Maximum 40 participants reached.');
+        }
+        if (all.some(p => p.mobile === record.mobile)) {
+          throw new Error('This mobile number is already registered!');
+        }
+        all.push(record);
+        SafeStorage.setItem('fff_participants_store', JSON.stringify(all));
+        return record;
+      },
+      async updateParticipant(participantId, patch) {
+        if (this.isCloud()) {
+          const res = await fetch(CONFIG.GOOGLE_SHEET_WEBAPP_URL, {
+            method: 'POST',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'update', participant_id: participantId, patch })
+          });
+          const text = await res.text();
+          let data;
+          try {
+            data = JSON.parse(text);
+          } catch (err) {
+            throw new Error('Server response error while saving progress.');
+          }
+          if (!data.ok) throw new Error(data.error || 'Failed to save progress to Google Sheet');
+          const p = data.participant;
+          return {
+            ...p,
+            mobile: String(p.mobile || ''),
+            answers: typeof p.answers === 'string' ? JSON.parse(p.answers || '[]') : (p.answers || []),
+            correct_count: Number(p.correct_count || 0),
+            incorrect_count: Number(p.incorrect_count || 0),
+            total_time_sec: Number(p.total_time_sec || 0)
+          };
+        }
+        const all = await this.getAllParticipants();
+        const idx = all.findIndex(p => p.participant_id === participantId);
+        if (idx !== -1) {
+          all[idx] = { ...all[idx], ...patch };
+          SafeStorage.setItem('fff_participants_store', JSON.stringify(all));
+          return all[idx];
+        }
+        return null;
+      }
+    };
+
+    function switchRoute(route) {
+      document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
+      if (route === 'admin') {
+        document.getElementById('nav-admin').classList.add('active');
+        showView('view-admin');
+        if (state.adminAuthenticated) refreshBackendData();
+      } else {
+        document.getElementById('nav-participant').classList.add('active');
+        if (state.activeParticipant && state.activeParticipant.status === 'completed') {
+          showView('view-result');
+        } else if (state.activeParticipant && state.activeParticipant.status === 'in_progress') {
+          showView('view-quiz');
+        } else {
+          showView('view-register');
+        }
+      }
+    }
+
+    function showView(viewId) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    function setLoading(show, text = 'SYNCHRONIZING WITH GOOGLE SHEETS...') {
+      const el = document.getElementById('loader');
+      document.getElementById('loader-text').textContent = text;
+      el.classList.toggle('active', show);
+    }
+
+    async function initApp() {
+      document.getElementById('participant-id').value = generateParticipantID();
+      if (window.location.hash === '#admin') {
+        switchRoute('admin');
+      }
+      await refreshBackendData();
+
+      const savedSessionId = SafeStorage.getItem('fff_current_session_id');
+      if (savedSessionId) {
+        const existing = state.participants.find(p => p.participant_id === savedSessionId);
+        if (existing) {
+          state.activeParticipant = existing;
+          if (existing.status === 'completed') {
+            renderFinalResult(existing);
+            showView('view-result');
+          } else if (existing.status === 'in_progress') {
+            resumeQuizFromServerState(existing);
+          } else if (existing.status === 'registered') {
+            showRegistrationConfirmation(existing);
+          }
+        }
+      }
+    }
+
+    async function refreshBackendData() {
+      try {
+        state.participants = await DB.getAllParticipants();
+        updateSeatCounter();
+        if (state.adminAuthenticated) {
+          renderAdminDashboard();
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function updateSeatCounter() {
+      const count = state.participants.length;
+      const max = CONFIG.MAX_PARTICIPANTS;
+      document.getElementById('seat-count-text').textContent = `${count} / ${max}`;
+      const pct = Math.min(100, (count / max) * 100);
+      document.getElementById('seat-progress-bar').style.width = `${pct}%`;
+
+      if (count >= max && !state.activeParticipant) {
+        document.getElementById('reg-form-wrapper').style.display = 'none';
+        document.getElementById('reg-confirm-wrapper').style.display = 'none';
+        document.getElementById('reg-closed-wrapper').style.display = 'block';
+        document.getElementById('seat-status-note').textContent = 'Registration closed • 40/40 seats filled';
+      }
+    }
+
+    async function handleRegistration(e) {
+      e.preventDefault();
+      getAudioCtx();
+      const alertBox = document.getElementById('reg-alert');
+      alertBox.style.display = 'none';
+
+      const fullName = document.getElementById('full-name').value.trim();
+      const mobile = document.getElementById('mobile-number').value.trim().replace(/\D/g, '');
+      const participantId = document.getElementById('participant-id').value.trim();
+
+      if (!/^[6-9]\d{9}$/.test(mobile)) {
+        alertBox.textContent = 'Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.';
+        alertBox.style.display = 'block';
+        return;
+      }
+
+      setLoading(true, 'REGISTERING IN GOOGLE SHEET...');
+      try {
+        await refreshBackendData();
+        if (state.participants.length >= CONFIG.MAX_PARTICIPANTS) {
+          throw new Error('Registration is now closed (40/40 participants registered).');
+        }
+        if (state.participants.some(p => String(p.mobile) === mobile)) {
+          throw new Error('This mobile number has already been registered. Duplicate entries are not permitted.');
+        }
+
+        const newRecord = {
+          participant_id: participantId,
+          full_name: fullName,
+          mobile: mobile,
+          status: 'registered',
+          registered_at: new Date().toISOString(),
+          started_at: '',
+          completed_at: '',
+          answers: [],
+          correct_count: 0,
+          incorrect_count: 0,
+          total_time_sec: 0
+        };
+
+        const saved = await DB.createParticipant(newRecord);
+        state.activeParticipant = saved;
+        SafeStorage.setItem('fff_current_session_id', saved.participant_id);
+        await refreshBackendData();
+        showRegistrationConfirmation(saved);
+      } catch (err) {
+        alertBox.textContent = err.message;
+        alertBox.style.display = 'block';
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function showRegistrationConfirmation(participant) {
+      document.getElementById('reg-form-wrapper').style.display = 'none';
+      document.getElementById('reg-confirm-wrapper').style.display = 'block';
+      document.getElementById('conf-name').textContent = participant.full_name;
+      document.getElementById('conf-mobile').textContent = participant.mobile;
+      document.getElementById('conf-id').textContent = participant.participant_id;
+    }
+
+    async function beginQuiz() {
+      if (!state.activeParticipant) return;
+      getAudioCtx();
+      setLoading(true, 'LOCKING HOTSEAT & STARTING TIMER...');
+      try {
+        const nowIso = new Date().toISOString();
+        const updated = await DB.updateParticipant(state.activeParticipant.participant_id, {
+          status: 'in_progress',
+          started_at: nowIso
+        });
+        state.activeParticipant = updated;
+        state.currentQuestionIdx = 0;
+        state.quizStartTime = Date.now();
+        playStartSound();
+        launchQuizUI();
+      } catch (err) {
+        alert('Error starting quiz: ' + err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function resumeQuizFromServerState(participant) {
+      const answeredCount = (participant.answers || []).length;
+      if (answeredCount >= QUIZ_QUESTIONS.length) {
+        finalizeQuizSubmission();
+        return;
+      }
+      state.currentQuestionIdx = answeredCount;
+      const startedMs = parseTimestampMs(participant.started_at);
+      const elapsedSec = Math.floor((Date.now() - startedMs) / 1000);
+      if (elapsedSec >= CONFIG.QUIZ_DURATION_SEC) {
+        finalizeQuizSubmission();
+        return;
+      }
+      state.quizStartTime = startedMs;
+      launchQuizUI();
+    }
+
+    function launchQuizUI() {
+      document.getElementById('quiz-player-name').textContent =
+        `${state.activeParticipant.full_name} (${state.activeParticipant.participant_id})`;
+      showView('view-quiz');
+      startCountdownTimer();
+      renderQuestion(state.currentQuestionIdx);
+    }
+
+    function startCountdownTimer() {
+      clearInterval(state.timerInterval);
+      const tick = () => {
+        const elapsed = (Date.now() - state.quizStartTime) / 1000;
+        const left = Math.max(0, Math.ceil(CONFIG.QUIZ_DURATION_SEC - elapsed));
+        state.remainingSeconds = left;
+
+        const mins = String(Math.floor(left / 60)).padStart(2, '0');
+        const secs = String(left % 60).padStart(2, '0');
+        document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+
+        const timerBox = document.getElementById('timer-box');
+        if (left <= 20) {
+          timerBox.classList.add('warning');
+          if (left > 0) playTone(880, 'sine', 0.05, 0.06);
+        } else {
+          timerBox.classList.remove('warning');
+        }
+
+        if (left <= 0) {
+          clearInterval(state.timerInterval);
+          finalizeQuizSubmission();
+        }
+      };
+      tick();
+      state.timerInterval = setInterval(tick, 250);
+    }
+
+    function renderQuestion(index) {
+      state.isAdvancing = false;
+      state.questionStartTime = Date.now();
+      const q = QUIZ_QUESTIONS[index];
+      document.getElementById('quiz-q-counter').textContent = `Question ${index + 1} of ${QUIZ_QUESTIONS.length}`;
+      document.getElementById('question-text').textContent = q.text;
+      document.getElementById('lock-status').textContent = 'Select one option to lock your answer';
+      document.getElementById('next-q-btn').style.display = 'none';
+
+      const grid = document.getElementById('options-grid');
+      grid.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="option-letter">${letters[optIdx]}</span><span>${optText}</span>`;
+        btn.onclick = () => selectOption(optIdx, btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    async function selectOption(selectedIdx, btnElement) {
+      if (state.isAdvancing) return;
+      state.isAdvancing = true;
+      playLockSound();
+
+      const allBtns = document.querySelectorAll('.option-btn');
+      allBtns.forEach(b => (b.disabled = true));
+      btnElement.classList.add('locked');
+      document.getElementById('lock-status').textContent = '🔒 Answer Locked! Saving to Google Sheet...';
+
+      const now = Date.now();
+      const qTimeSec = Number(((now - state.questionStartTime) / 1000).toFixed(3));
+      const q = QUIZ_QUESTIONS[state.currentQuestionIdx];
+      const isCorrect = selectedIdx === q.correctIndex;
+
+      const answerRecord = {
+        question_id: q.id,
+        selected_index: selectedIdx,
+        is_correct: isCorrect,
+        time_taken_sec: qTimeSec,
+        answered_at: new Date(now).toISOString()
+      };
+
+      const updatedAnswers = [...(state.activeParticipant.answers || []), answerRecord];
+      state.activeParticipant.answers = updatedAnswers;
+
+      DB.updateParticipant(state.activeParticipant.participant_id, {
+        answers: updatedAnswers
+      }).catch(console.error);
+
+      document.getElementById('next-q-btn').style.display = 'inline-block';
+
+      setTimeout(() => {
+        advanceToNextOrFinish();
+      }, 500);
+    }
+
+    function manualNextQuestion() {
+      advanceToNextOrFinish();
+    }
+
+    function advanceToNextOrFinish() {
+      if (state.currentQuestionIdx + 1 < QUIZ_QUESTIONS.length) {
+        state.currentQuestionIdx++;
+        renderQuestion(state.currentQuestionIdx);
+      } else {
+        finalizeQuizSubmission();
+      }
+    }
+
+    async function finalizeQuizSubmission() {
+      clearInterval(state.timerInterval);
+      if (state.activeParticipant.status === 'completed') {
+        renderFinalResult(state.activeParticipant);
+        showView('view-result');
+        return;
+      }
+
+      setLoading(true, 'SUBMITTING FINAL SCORE TO GOOGLE SHEET...');
+      try {
+        const completedIso = new Date().toISOString();
+        const completedMs = parseTimestampMs(completedIso);
+        const startedMs = parseTimestampMs(state.activeParticipant.started_at);
+        const rawElapsedSec = Math.min(
+          CONFIG.QUIZ_DURATION_SEC,
+          Math.max(0.1, (completedMs - startedMs) / 1000)
+        );
+        const totalTimeSec = Number(rawElapsedSec.toFixed(2));
+
+        const answers = state.activeParticipant.answers || [];
+        const correctCount = answers.filter(a => a.is_correct).length;
+        const incorrectCount = QUIZ_QUESTIONS.length - correctCount;
+
+        const updated = await DB.updateParticipant(state.activeParticipant.participant_id, {
+          status: 'completed',
+          completed_at: completedIso,
+          answers: answers,
+          correct_count: correctCount,
+          incorrect_count: incorrectCount,
+          total_time_sec: totalTimeSec
+        });
+
+        state.activeParticipant = updated;
+        playFinishSound();
+        await refreshBackendData();
+        renderFinalResult(updated);
+        showView('view-result');
+      } catch (err) {
+        alert('Submission sync error: ' + err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function renderFinalResult(p) {
+      document.getElementById('res-name').textContent = p.full_name;
+      document.getElementById('res-id').textContent = p.participant_id;
+      document.getElementById('res-correct').textContent = `${p.correct_count} / ${QUIZ_QUESTIONS.length}`;
+      document.getElementById('res-time').textContent = `${Number(p.total_time_sec).toFixed(2)} sec`;
+    }
+
+    function computeRankedList(participants) {
+      const completed = participants.filter(p => p.status === 'completed');
+      const pending = participants.filter(p => p.status !== 'completed');
+
+      completed.sort((a, b) => {
+        if (b.correct_count !== a.correct_count) {
+          return b.correct_count - a.correct_count;
+        }
+        if (a.total_time_sec !== b.total_time_sec) {
+          return a.total_time_sec - b.total_time_sec;
+        }
+        return parseTimestampMs(a.completed_at) - parseTimestampMs(b.completed_at);
+      });
+
+      const rankedCompleted = completed.map((p, idx) => ({
+        ...p,
+        rank: idx + 1,
+        qualified: idx < 10
+      }));
+
+      const unrankedPending = pending.map(p => ({
+        ...p,
+        rank: null,
+        qualified: false
+      }));
+
+      return [...rankedCompleted, ...unrankedPending];
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('admin-pass').value;
+      const errBox = document.getElementById('admin-login-error');
+      if (pass === CONFIG.ADMIN_PASSKEY) {
+        state.adminAuthenticated = true;
+        errBox.style.display = 'none';
+        document.getElementById('admin-login-box').style.display = 'none';
+        document.getElementById('admin-panel').style.display = 'block';
+        refreshBackendData();
+      } else {
+        errBox.textContent = 'Invalid Admin Passkey. Access Denied.';
+        errBox.style.display = 'block';
+      }
+    }
+
+    function logoutAdmin() {
+      state.adminAuthenticated = false;
+      document.getElementById('admin-pass').value = '';
+      document.getElementById('admin-panel').style.display = 'none';
+      document.getElementById('admin-login-box').style.display = 'block';
+    }
+
+    function renderAdminDashboard() {
+      const total = state.participants.length;
+      const completed = state.participants.filter(p => p.status === 'completed').length;
+      const pending = total - completed;
+      const qualifiedCount = Math.min(10, completed);
+
+      document.getElementById('stat-total-reg').textContent = `${total} / ${CONFIG.MAX_PARTICIPANTS}`;
+      document.getElementById('stat-completed').textContent = completed;
+      document.getElementById('stat-pending').textContent = pending;
+      document.getElementById('stat-qualified').textContent = `${qualifiedCount} / 10`;
+
+      renderAdminTable();
+    }
+
+    function renderAdminTable() {
+      const query = (document.getElementById('admin-search').value || '').toLowerCase().trim();
+      const ranked = computeRankedList(state.participants);
+      const filtered = ranked.filter(p =>
+        p.full_name.toLowerCase().includes(query) || String(p.mobile).includes(query)
+      );
+
+      const tbody = document.getElementById('admin-table-body');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--text-muted); padding:2rem;">No matching participants found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(p => {
+        const isCompleted = p.status === 'completed';
+        const rowClass = p.qualified ? 'qualified-row' : '';
+        const rankDisplay = isCompleted ? `#${p.rank}` : '—';
+        const statusBadge = !isCompleted
+          ? `<span class="badge badge-pending">Pending</span>`
+          : p.qualified
+            ? `<span class="badge badge-qualified">★ Qualified (Top 10)</span>`
+            : `<span class="badge badge-not-qualified">Not Qualified</span>`;
+
+        return `
+          <tr class="${rowClass}">
+            <td>${rankDisplay}</td>
+            <td><strong>${escapeHtml(p.full_name)}</strong><br><span style="font-size:0.75rem; color:var(--text-muted);">${p.participant_id}</span></td>
+            <td>${p.mobile}</td>
+            <td style="color:var(--success); font-weight:700;">${isCompleted ? p.correct_count : '-'}</td>
+            <td style="color:#fca5a5;">${isCompleted ? p.incorrect_count : '-'}</td>
+            <td><strong>${isCompleted ? Number(p.total_time_sec).toFixed(2) + ' sec' : '-'}</strong></td>
+            <td>${statusBadge}</td>
+            <td><button type="button" class="btn-secondary" style="padding:0.35rem 0.65rem; font-size:0.78rem;" onclick="inspectParticipant('${p.participant_id}')">View Times</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function inspectParticipant(participantId) {
+      const p = state.participants.find(item => item.participant_id === participantId);
+      if (!p) return;
+      document.getElementById('modal-player-title').textContent = `${p.full_name} – Question Speeds`;
+      const answers = p.answers || [];
+      if (answers.length === 0) {
+        document.getElementById('modal-body').innerHTML = `<p style="color:var(--text-muted);">No answers recorded yet.</p>`;
+      } else {
+        document.getElementById('modal-body').innerHTML = answers.map(a => `
+          <div class="confirm-row">
+            <span>Q${a.question_id}: ${a.is_correct ? '✅ Correct' : '❌ Incorrect'}</span>
+            <span>${a.time_taken_sec} sec</span>
+          </div>
+        `).join('');
+      }
+      document.getElementById('detail-modal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('detail-modal').classList.remove('active');
+    }
+
+    function exportCSV(mode) {
+      const ranked = computeRankedList(state.participants);
+      const rowsToExport = mode === 'ranking' ? ranked.filter(p => p.status === 'completed') : ranked;
+
+      const headers = ['Rank', 'Participant ID', 'Full Name', 'Mobile Number', 'Correct Answers', 'Incorrect Answers', 'Total Time (sec)', 'Status', 'Completed At'];
+      const csvRows = [headers.join(',')];
+
+      rowsToExport.forEach(p => {
+        const statusText = p.status !== 'completed' ? 'Pending' : (p.qualified ? 'Qualified (Top 10)' : 'Not Qualified');
+        csvRows.push([
+          p.rank || 'N/A',
+          p.participant_id,
+          `"${p.full_name.replace(/"/g, '""')}"`,
+          p.mobile,
+          p.correct_count,
+          p.incorrect_count,
+          p.total_time_sec,
+          `"${statusText}"`,
+          p.completed_at || 'N/A'
+        ].join(','));
+      });
+
+      const blob = new Blob([csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = mode === 'ranking' ? 'FFF_Final_Ranking_Sheet.csv' : 'FFF_All_Participants_Data.csv';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
